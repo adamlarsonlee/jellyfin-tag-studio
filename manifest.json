@@ -9,6 +9,15 @@
     "imageUrl": "",
     "versions": [
       {
+        "version": "1.1.0.0",
+        "changelog": "Release v1.1.0.0",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/adamlarsonlee/jellyfin-tag-studio/releases/download/v1.1.0.0/tag-studio_1.1.0.0.zip",
+        "checksum": "5018417cff6830bd22a9185d4603b88b",
+        "timestamp": "2026-12-05T19:55:21Z",
+        "dependencies": []
+      },
+      {
         "version": "1.0.18.0",
         "changelog": "Release v1.0.18.0",
         "targetAbi": "10.11.0.0",
