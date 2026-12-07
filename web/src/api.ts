@@ -275,6 +275,8 @@ export interface QueryRequest {
   noGenreOnly: boolean;
   excludeTags: string[];
   excludeUntagged: boolean;
+  excludeGenres: string[];
+  excludeNoGenre: boolean;
   sortBy: string;
   sortDescending: boolean;
   startIndex: number;
@@ -301,6 +303,8 @@ export const api = {
       NoGenreOnly: body.noGenreOnly,
       ExcludeTags: body.excludeTags,
       ExcludeUntagged: body.excludeUntagged,
+      ExcludeGenres: body.excludeGenres,
+      ExcludeNoGenre: body.excludeNoGenre,
       SortBy: body.sortBy,
       SortDescending: body.sortDescending,
       StartIndex: body.startIndex,

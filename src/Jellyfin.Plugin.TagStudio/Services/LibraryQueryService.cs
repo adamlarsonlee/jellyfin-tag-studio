@@ -310,12 +310,14 @@ public class LibraryQueryService
             query.Years = request.Years;
         }
 
-        // Studio and the "untagged"/"no genre" pseudo-filters have no InternalItemsQuery
-        // equivalent, so those queries are filtered and paged in memory instead.
+        // Studio, genre exclusion and the "untagged"/"no genre" pseudo-filters have no
+        // InternalItemsQuery equivalent, so those queries are filtered and paged in memory instead.
         var needsInMemory = request.Studios.Length > 0
             || request.UntaggedOnly
             || request.NoGenreOnly
-            || request.ExcludeUntagged;
+            || request.ExcludeUntagged
+            || request.ExcludeGenres.Length > 0
+            || request.ExcludeNoGenre;
 
         if (!needsInMemory)
         {
@@ -360,6 +362,18 @@ public class LibraryQueryService
         if (request.ExcludeUntagged)
         {
             filtered = filtered.Where(HasUserTags);
+        }
+
+        if (request.ExcludeNoGenre)
+        {
+            filtered = filtered.Where(i => i.Genres is { Length: > 0 });
+        }
+
+        if (request.ExcludeGenres.Length > 0)
+        {
+            filtered = filtered.Where(i =>
+                i.Genres is null
+                || !i.Genres.Intersect(request.ExcludeGenres, StringComparer.OrdinalIgnoreCase).Any());
         }
 
         var materialised = filtered.ToArray();

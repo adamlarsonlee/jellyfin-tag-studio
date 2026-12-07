@@ -37,6 +37,7 @@ interface Filters {
   years: string[];
   studios: string[];
   excludedTags: string[];
+  excludedGenres: string[];
 }
 
 const NO_FILTERS: Filters = {
@@ -44,11 +45,13 @@ const NO_FILTERS: Filters = {
   genres: [],
   years: [],
   studios: [],
-  excludedTags: []
+  excludedTags: [],
+  excludedGenres: []
 };
 
 const EXCLUDED_KEY: Partial<Record<string, keyof Filters>> = {
-  tags: 'excludedTags'
+  tags: 'excludedTags',
+  genres: 'excludedGenres'
 };
 
 export function App() {
@@ -132,6 +135,8 @@ export function App() {
       noGenreOnly: filters.genres.includes(NO_GENRE),
       excludeTags: filters.excludedTags.filter((t) => t !== UNTAGGED),
       excludeUntagged: filters.excludedTags.includes(UNTAGGED),
+      excludeGenres: filters.excludedGenres.filter((g) => g !== NO_GENRE),
+      excludeNoGenre: filters.excludedGenres.includes(NO_GENRE),
       sortBy,
       sortDescending
     };
@@ -258,7 +263,13 @@ export function App() {
         machineExpanded,
         onToggleMachineGroup: () => setMachineExpanded((v) => !v)
       },
-      { key: 'genres', title: 'Genres', entries: genreEntries, selected: filters.genres },
+      {
+        key: 'genres',
+        title: 'Genres',
+        entries: genreEntries,
+        selected: filters.genres,
+        excluded: filters.excludedGenres
+      },
       {
         key: 'years',
         title: 'Years',

@@ -25,10 +25,10 @@ writes never touch that endpoint.
 ## Features
 
 - **Column browser** — Tags, Genres, Years and Studios. OR within a pane, AND across panes,
-  the same semantics as iTunes. Each pane is virtualized and filterable. Flip the Tags
-  pane's **is / not** switch to *not* and the same clicks exclude tags instead (struck
-  through): everything *not* tagged `christmas`, say. Excluding `(untagged)` keeps only
-  items that have a tag.
+  the same semantics as iTunes. Each pane is virtualized and filterable. Flip the Tags or
+  Genres pane's **is / not** switch to *not* and the same clicks exclude values instead
+  (struck through): everything *not* tagged `christmas`, say. Excluding `(untagged)` or
+  `(no genre)` keeps only items that have one.
 - **Tri-state tag chips** — a tag on *every* selected item shows solid; on *some* it shows
   hatched with a `3/12` count. Click a hatched chip to apply it to all, a solid one to
   remove it from all. Nothing is written until you press Apply.
