@@ -190,6 +190,34 @@ a.ts-btn {
   padding: 0;
 }
 
+.ts-pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ts-pane-mode {
+  display: flex;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  overflow: hidden;
+}
+
+.ts-pane-mode button {
+  border: none;
+  background: none;
+  color: var(--ts-dim);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  padding: 0 5px;
+}
+
+.ts-pane-mode button.is-active {
+  background: var(--ts-accent);
+  color: var(--ts-accent-contrast);
+}
+
 .ts-pane-list {
   overflow-y: auto;
   flex: 1 1 auto;
@@ -238,6 +266,11 @@ a.ts-btn {
 .ts-pane-row.is-selected {
   background: var(--ts-accent);
   color: var(--ts-accent-contrast);
+}
+
+.ts-pane-row.is-excluded {
+  color: var(--ts-danger);
+  text-decoration: line-through;
 }
 
 .ts-pane-row.is-machine {

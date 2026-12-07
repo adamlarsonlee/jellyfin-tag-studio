@@ -273,6 +273,8 @@ export interface QueryRequest {
   studios: string[];
   untaggedOnly: boolean;
   noGenreOnly: boolean;
+  excludeTags: string[];
+  excludeUntagged: boolean;
   sortBy: string;
   sortDescending: boolean;
   startIndex: number;
@@ -297,6 +299,8 @@ export const api = {
       Studios: body.studios,
       UntaggedOnly: body.untaggedOnly,
       NoGenreOnly: body.noGenreOnly,
+      ExcludeTags: body.excludeTags,
+      ExcludeUntagged: body.excludeUntagged,
       SortBy: body.sortBy,
       SortDescending: body.sortDescending,
       StartIndex: body.startIndex,

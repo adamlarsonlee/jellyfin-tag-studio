@@ -36,9 +36,20 @@ interface Filters {
   genres: string[];
   years: string[];
   studios: string[];
+  excludedTags: string[];
 }
 
-const NO_FILTERS: Filters = { tags: [], genres: [], years: [], studios: [] };
+const NO_FILTERS: Filters = {
+  tags: [],
+  genres: [],
+  years: [],
+  studios: [],
+  excludedTags: []
+};
+
+const EXCLUDED_KEY: Partial<Record<string, keyof Filters>> = {
+  tags: 'excludedTags'
+};
 
 export function App() {
   const [typePreset, setTypePreset] = useState(0);
@@ -119,6 +130,8 @@ export function App() {
       studios: filters.studios,
       untaggedOnly: filters.tags.includes(UNTAGGED),
       noGenreOnly: filters.genres.includes(NO_GENRE),
+      excludeTags: filters.excludedTags.filter((t) => t !== UNTAGGED),
+      excludeUntagged: filters.excludedTags.includes(UNTAGGED),
       sortBy,
       sortDescending
     };
@@ -240,6 +253,7 @@ export function App() {
         title: 'Tags',
         entries: tagEntries,
         selected: filters.tags,
+        excluded: filters.excludedTags,
         machineGroupLabel: 'Auto-generated',
         machineExpanded,
         onToggleMachineGroup: () => setMachineExpanded((v) => !v)
@@ -260,8 +274,7 @@ export function App() {
     ];
   }, [facets, filters, machineExpanded]);
 
-  const hasFilters =
-    filters.tags.length + filters.genres.length + filters.years.length + filters.studios.length > 0;
+  const hasFilters = Object.values(filters).some((values) => values.length > 0);
 
   /* ---------------- staging ---------------- */
 
@@ -521,8 +534,13 @@ export function App() {
 
       <ColumnBrowser
         panes={panes}
-        onChange={(key, values) => {
-          setFilters((prev) => ({ ...prev, [key]: values }));
+        onChange={(key, values, excluded) => {
+          const excludedKey = EXCLUDED_KEY[key];
+          setFilters((prev) => ({
+            ...prev,
+            [key]: values,
+            ...(excludedKey && excluded ? { [excludedKey]: excluded } : {})
+          }));
           setSelected(new Set());
           clearStaged();
         }}

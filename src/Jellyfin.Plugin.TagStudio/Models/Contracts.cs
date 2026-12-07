@@ -46,6 +46,12 @@ public class ItemQueryRequest
     /// <summary>Pseudo-filter: only items with no genres at all.</summary>
     public bool NoGenreOnly { get; set; }
 
+    /// <summary>Items carrying any of these are dropped, whatever else matched.</summary>
+    public string[] ExcludeTags { get; set; } = Array.Empty<string>();
+
+    /// <summary>Inverse of <see cref="UntaggedOnly"/>: only items with at least one user tag.</summary>
+    public bool ExcludeUntagged { get; set; }
+
     public string SortBy { get; set; } = "Name";
 
     public bool SortDescending { get; set; }
